@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}記事詳細{% endblock %}
+
+{% block contents %}
+<!-- Page content-->
+<div class="container">
+    <article>
+        <!-- Article header-->
+        <section class="mb-4">
+            <!-- Article title-->
+            <h1 class="fw-bolder mb-1">{{article.title}}</h1>
+            <!-- Article meta content-->
+            <div class="text-muted fst-italic mb-2">{{article.created_at|date}}</div>
+            {% for tag in article.tag.all %}
+            <a class="badge bg-secondary text-decoration-none link-light" href="#">{{tag.name}}</a>
+            {% endfor %}
+        </section>
+
+        <!-- Article content-->
+        <section class="mb-5">
+            <pre class="fs-6 text-wrap">{{article.content}}</pre>
+        </section>
+    </article>
+
+    <a href="{% url 'article:list' %}" class="btn btn-outline-danger">戻る</a>
+
+    {% if article.author == user %}
+    <a href="{% url 'article:update' article.id %}" class="btn btn-primary">編集</a>
+    <a href="{% url 'article:delete' article.id %}" class="btn btn-danger">削除</a>
+    {% endif %}
+</div>
+{% endblock %}

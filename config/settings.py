@@ -38,6 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "article.apps.ArticleConfig",
+    "author.apps.AuthorConfig",
+    'allauth', # django-allauthでの追加
+    'allauth.account', # django-allauthでの追加
 ]
 
 MIDDLEWARE = [
@@ -48,6 +51,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware', # django-allauthでの追加
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -55,7 +59,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -124,3 +128,21 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+AUTH_USER_MODEL = "author.Author"
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend', # django-allauthでの追加
+    'allauth.account.auth_backends.AuthenticationBackend', # django-allauthでの追加
+]
+
+# メールアドレス認証に変更する
+ACCOUNT_AUTHENTICATION_METHOD = "email" # django-allauthでの追加
+# メールアドレスの入力を必須にする
+ACCOUNT_EMAIL_REQUIRED = True # django-allauthでの追加
+# サインアップにメールアドレス検証を行う
+ACCOUNT_EMAIL_VERIFICATION = "mandatory" # django-allauthでの追加
+# ログイン後のリダイレクト先の設定
+LOGIN_REDIRECT_URL = "article:list" # django-allauthでの追加
+# ログアウト後のリダイレクトURLの設定
+LOGOUT_REDIRECT_URL = "/" # django-allauthでの追加

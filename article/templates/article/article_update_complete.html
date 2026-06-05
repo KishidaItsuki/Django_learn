@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}記事編集{% endblock %}
+
+{% block contents %}
+<h2>更新完了</h2>
+<br>
+<a href="{% url 'article:detail' pk %}" class="btn btn-outline-danger">戻る</a>
+{% endblock %}
